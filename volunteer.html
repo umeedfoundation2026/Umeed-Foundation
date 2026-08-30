@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer | Umeed Foundation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <div class="logo-circle">U</div>
+
+            <div class="logo-text">
+
+                <h2>Umeed Foundation</h2>
+
+                <span>Hope for Every Child</span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="programs.html">Programs</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="get-help.html">Get Help</a>
+            <a href="volunteer.html" class="active">Volunteer</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="volunteer-hero">
+
+        <div class="volunteer-hero-content">
+
+            <span>VOLUNTEER & SUPPORT</span>
+
+            <h1>Supplies & Support Management</h1>
+
+            <p>
+                Help us manage the supplies needed for children
+                and families supported by Umeed Foundation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUPPLY FORM -->
+
+    <section class="supply-section">
+
+        <div class="section-heading">
+
+            <span>ADD SUPPLY</span>
+
+            <h2>Supply Information</h2>
+
+            <p>
+                Enter the details of supplies received or required.
+            </p>
+
+        </div>
+
+
+        <div class="supply-form-container">
+
+            <form action="save_supply.php" method="post" class="supply-form">
+
+
+                <!-- Item & Category -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="item_name">
+                            Item Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="item_name"
+                            name="item_name"
+                            placeholder="Enter item name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="food">
+                                Food
+                            </option>
+
+                            <option value="clothing">
+                                Clothing
+                            </option>
+
+                            <option value="education">
+                                Education
+                            </option>
+
+                            <option value="hygiene">
+                                Hygiene
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Quantity -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="available">
+                            Quantity Available
+                        </label>
+
+                        <input
+                            type="number"
+                            id="available"
+                            name="available"
+                            min="0"
+                            placeholder="Available quantity"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="required">
+                            Quantity Required
+                        </label>
+
+                        <input
+                            type="number"
+                            id="required"
+                            name="required"
+                            min="0"
+                            placeholder="Required quantity"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Supplier & Source -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="supplier">
+                            Supplier
+                        </label>
+
+                        <input
+                            type="text"
+                            id="supplier"
+                            name="supplier"
+                            placeholder="Supplier name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="source">
+                            Supply Source
+                        </label>
+
+                        <input
+                            type="text"
+                            id="source"
+                            name="source"
+                            placeholder="Where did it come from?"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Date & Status -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="date_received">
+                            Date Received
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date_received"
+                            name="date_received"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            required
+                        >
+
+                            <option value="">
+                                Select status
+                            </option>
+
+                            <option value="available">
+                                Available
+                            </option>
+
+                            <option value="low_stock">
+                                Low Stock
+                            </option>
+
+                            <option value="needed">
+                                Need Supply
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        placeholder="Add any additional information..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="supply-submit-btn"
+                >
+                    Add Supply
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUPPLY TABLE -->
+
+    <section class="inventory-section">
+
+        <div class="section-heading">
+
+            <span>SUPPLY RECORDS</span>
+
+            <h2>Supplies Overview</h2>
+
+            <p>
+                View and manage supply information.
+            </p>
+
+        </div>
+
+
+        <div class="inventory-table-container">
+
+            <table class="inventory-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Available</th>
+                        <th>Required</th>
+                        <th>Supplier</th>
+                        <th>Source</th>
+                        <th>Date Received</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <!-- Demo Row -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>Rice</td>
+
+                        <td>Food</td>
+
+                        <td>20 Bags</td>
+
+                        <td>30 Bags</td>
+
+                        <td>ABC Supplier</td>
+
+                        <td>Local Market</td>
+
+                        <td>2026-08-23</td>
+
+                        <td>
+                            <span class="status-low">
+                                Low Stock
+                            </span>
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <button class="view-btn">
+                                View
+                            </button>
+
+                            <button class="edit-btn">
+                                Edit
+                            </button>
+
+                            <button class="delete-btn">
+                                Delete
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-about">
+
+                <h3>Umeed Foundation</h3>
+
+                <p>
+                    Creating hope, supporting children
+                    and building a better future.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="programs.html">Programs</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Umeed Foundation. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
